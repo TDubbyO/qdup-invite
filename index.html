@@ -59,9 +59,9 @@
 
   <script>
     function getCode() {
-      const parts = window.location.pathname.split('/').filter(Boolean);
-      return parts[parts.length - 1] || '';
-    }
+  const params = new URLSearchParams(window.location.search);
+  return params.get('code') || '';
+}
 
     function tryOpenApp() {
       const code = getCode();
