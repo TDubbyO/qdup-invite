@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join a Shelf on Q'dUp</title>
+  <style>
+    body {
+      background: #000000;
+      color: #F7F1E3;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    h1 {
+      color: #F2C438;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #A79A83;
+      font-size: 15px;
+      line-height: 1.5;
+      max-width: 320px;
+      margin-bottom: 28px;
+    }
+    button {
+      background: #F2C438;
+      color: #151005;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #fallback {
+      display: none;
+      margin-top: 24px;
+      color: #F7F1E3;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>You're invited!</h1>
+  <p id="message">Tap below to join this Shelf on Q'dUp.</p>
+  <button onclick="tryOpenApp()">Open in Q'dUp</button>
+  <div id="fallback">
+    <p>Don't have Q'dUp yet? It's not on the App Store just yet — check back soon!</p>
+  </div>
+
+  <script>
+    function getCode() {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      return parts[parts.length - 1] || '';
+    }
+
+    function tryOpenApp() {
+      const code = getCode();
+      const appUrl = `qdup://join/${code}`;
+      const start = Date.now();
+
+      window.location.href = appUrl;
+
+      setTimeout(() => {
+        if (Date.now() - start < 2000) {
+          document.getElementById('fallback').style.display = 'block';
+        }
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
